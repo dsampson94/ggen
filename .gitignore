@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Django
+*.log
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+local_settings.py
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Test Coverage
+htmlcov/
+.coverage
+.pytest_cache/
+
+# Temporary Files
+*.tmp
+*.bak
+*.orig
+
+# Deployment
+*.pid
+*.seed
+*.pid.lock
+
+# Docker (not used - Railway Nixpacks deployment)
+Dockerfile*
+docker-compose*.yml
+docker-entrypoint.sh
+.dockerignore

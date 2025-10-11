@@ -1,5 +1,5 @@
 from django.core.management.base import BaseCommand
-from character_gen.models import GenerationStyle, ComfyUIServer, VideoSettings
+from character_gen.models import GenerationStyle, ComfyUIServer
 
 
 class Command(BaseCommand):
@@ -67,11 +67,6 @@ class Command(BaseCommand):
             'supports_character_gen': True,
             'supports_face_swap': True,
             'supports_style_transfer': True,
-            'supports_video_gen': True,
-            'supports_motion_video': True,
-            'supports_dance_video': False,  # Requires special nodes
-            'supports_talking_head': False,  # Requires special nodes
-            'supports_image_to_video': True,
             'avg_generation_time': 60,
             'max_queue_size': 5
         }
@@ -84,72 +79,6 @@ class Command(BaseCommand):
             self.stdout.write(f'Created server: {server.name}')
         else:
             self.stdout.write(f'Server already exists: {server.name}')
-        
-        # Create default video settings
-        video_settings = [
-            {
-                'name': 'Standard Video',
-                'description': 'Standard quality video generation settings',
-                'default_duration': 3.0,
-                'default_fps': 24,
-                'default_resolution': '1024x576',
-                'default_motion_strength': 0.7,
-                'default_camera_movement': 'static',
-                'recommended_steps': 20,
-                'recommended_cfg': 7.0,
-                'noise_schedule': 'linear',
-                'motion_bucket_id': 127
-            },
-            {
-                'name': 'High Quality Video',
-                'description': 'High quality video with smooth motion',
-                'default_duration': 5.0,
-                'default_fps': 30,
-                'default_resolution': '1024x576',
-                'default_motion_strength': 0.5,
-                'default_camera_movement': 'static',
-                'recommended_steps': 25,
-                'recommended_cfg': 6.5,
-                'noise_schedule': 'linear',
-                'motion_bucket_id': 100
-            },
-            {
-                'name': 'Short Clip',
-                'description': 'Quick short video clips',
-                'default_duration': 2.0,
-                'default_fps': 24,
-                'default_resolution': '512x512',
-                'default_motion_strength': 0.8,
-                'default_camera_movement': 'static',
-                'recommended_steps': 15,
-                'recommended_cfg': 7.5,
-                'noise_schedule': 'linear',
-                'motion_bucket_id': 150
-            },
-            {
-                'name': 'Dance Video',
-                'description': 'High motion settings for dance videos',
-                'default_duration': 10.0,
-                'default_fps': 30,
-                'default_resolution': '1024x576',
-                'default_motion_strength': 0.9,
-                'default_camera_movement': 'orbit',
-                'recommended_steps': 20,
-                'recommended_cfg': 7.0,
-                'noise_schedule': 'linear',
-                'motion_bucket_id': 200
-            }
-        ]
-        
-        for setting_data in video_settings:
-            setting, created = VideoSettings.objects.get_or_create(
-                name=setting_data['name'],
-                defaults=setting_data
-            )
-            if created:
-                self.stdout.write(f'Created video setting: {setting.name}')
-            else:
-                self.stdout.write(f'Video setting already exists: {setting.name}')
         
         self.stdout.write(
             self.style.SUCCESS('Successfully setup initial data!')
