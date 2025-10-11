@@ -1,0 +1,14 @@
+# Railway Deployment Fix - FORCE REDEPLOY
+
+## Latest Fix (Oct 11, 2025)
+Removed file logging that was causing crashes.
+
+## Status
+Triggering new deployment with commit 61baa3b
+
+## Changes Applied
+✅ Console-only logging
+✅ Removed channels/daphne
+✅ Simplified requirements.txt
+
+DEPLOY_TRIGGER=3
