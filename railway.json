@@ -4,6 +4,6 @@
     "builder": "NIXPACKS"
   },
   "deploy": {
-    "startCommand": "export DJANGO_SETTINGS_MODULE=ggen.production_settings && python manage.py migrate --noinput && gunicorn ggen.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120 --log-level info"
+    "startCommand": "export DJANGO_SETTINGS_MODULE=ggen.production_settings && export PORT=3000 && python manage.py migrate --noinput && gunicorn ggen.wsgi:application --bind 0.0.0.0:3000 --workers 2 --timeout 120 --log-level info"
   }
 }
