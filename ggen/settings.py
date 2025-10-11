@@ -206,7 +206,7 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 # Static files
 STATICFILES_DIRS = [
-    BASE_DIR / 'static',
+    # BASE_DIR / 'static',  # Commented out for production
 ]
 
 # API Documentation

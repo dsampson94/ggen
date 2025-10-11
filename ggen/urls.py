@@ -24,8 +24,10 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
 )
 from character_gen.health import HealthCheckView
+from .views import api_root
 
 urlpatterns = [
+    path('', api_root, name='api-root'),
     path('api/', include('character_gen.urls')),
     path('admin/', admin.site.urls),
     path('health/', HealthCheckView.as_view(), name='health-check'),
@@ -33,7 +35,7 @@ urlpatterns = [
     
     # API Documentation
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
-    path('', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
+    path('docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
     path('api/schema/redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
     
     # JWT Authentication
