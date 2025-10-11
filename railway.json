@@ -4,10 +4,6 @@
     "builder": "NIXPACKS"
   },
   "deploy": {
-    "startCommand": "bash start.sh",
-    "healthcheckPath": "/health/",
-    "healthcheckTimeout": 100,
-    "restartPolicyType": "ON_FAILURE",
-    "restartPolicyMaxRetries": 10
+    "startCommand": "export DJANGO_SETTINGS_MODULE=ggen.production_settings && python manage.py migrate --noinput && gunicorn ggen.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120 --log-level info"
   }
 }
