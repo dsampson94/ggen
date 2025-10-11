@@ -1,14 +1,12 @@
-# Production Settings for GGen
+# Production Settings for GGen - Simplified
 import os
-import dj_database_url
 from .settings import *
 
 # Production overrides
 DEBUG = False
 ALLOWED_HOSTS = [
     '.railway.app',
-    '.herokuapp.com',
-    '.digitaloceanspaces.com',
+    '.up.railway.app',
     'localhost',
     '127.0.0.1',
 ]
@@ -17,19 +15,13 @@ ALLOWED_HOSTS = [
 if os.environ.get('CUSTOM_DOMAIN'):
     ALLOWED_HOSTS.append(os.environ.get('CUSTOM_DOMAIN'))
 
-# Database Configuration
-if os.environ.get('DATABASE_URL'):
-    DATABASES = {
-        'default': dj_database_url.parse(os.environ.get('DATABASE_URL'))
+# Use SQLite (simple, no PostgreSQL needed)
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
-else:
-    # Fallback to SQLite for simple deployments
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
-        }
-    }
+}
 
 # Static Files (CSS, JavaScript, Images)
 STATIC_URL = '/static/'
