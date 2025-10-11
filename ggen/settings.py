@@ -133,8 +133,14 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Import additional settings
 import os
 from datetime import timedelta
-from dotenv import load_dotenv
-load_dotenv()
+
+# Try to load .env file for local development (optional)
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    # dotenv not installed (production), that's fine
+    pass
 
 # CORS settings for Next.js frontend integration
 CORS_ALLOW_ALL_ORIGINS = False  # Set to True only for development
